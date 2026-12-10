@@ -28,6 +28,15 @@ PRESETS = {
     "Other OpenAI-compatible endpoint": dict(base_url="", model="", key_env=None, logprobs=False, no_think=False,
                                              price=(0.0, 0.0)),
 }
+PAPER_TITLE = ("All Explanations are Wrong, But Many Are Useful: Exploring the Rashomon Explanation Set with Large "
+               "Language Models")
+PAPER_URL = "https://arxiv.org/abs/2607.09502"
+CITATION = """@article{li2026rashomonllm,
+  title={All Explanations are Wrong, But Many Are Useful: Exploring the Rashomon Explanation Set with Large Language Models},
+  author={Li, Pan},
+  journal={arXiv preprint arXiv:2607.09502},
+  year={2026}
+}"""
 BADGES = {"kept": ("#8a8f98", "kept"), "revised": ("#b7791f", "revised"), "new": ("#2f855a", "new"),
           "removed": ("#c53030", "removed")}
 
@@ -230,6 +239,9 @@ def main():
     st.title("RashomonLLM")
     st.write("RashomonLLM learns many natural-language explanations of an outcome, revises each of them against its "
              "own prediction errors, and combines their rules into one weighted summary.")
+    st.markdown(f"Paper: [{PAPER_TITLE}]({PAPER_URL}), by Pan Li.")
+    with st.expander("Cite"):
+        st.code(CITATION, language="bibtex")
     config, size, n_valid = sidebar()
     first, second = st.tabs(["Examples", "Try Your Own Table"])
     with first:
