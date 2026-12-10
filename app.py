@@ -12,7 +12,13 @@ import os
 import pandas as pd
 import streamlit as st
 
-import demo_core as core
+try:        # a hosting service may pass the public-mode setting as a secret
+    if st.secrets.load_if_toml_exists() and "RASHOMON_DEMO_PUBLIC" in st.secrets:
+        os.environ["RASHOMON_DEMO_PUBLIC"] = str(st.secrets["RASHOMON_DEMO_PUBLIC"])
+except Exception:
+    pass
+
+import demo_core as core  # noqa: E402
 
 R = core.R
 st.set_page_config(page_title="RashomonLLM Demo", layout="wide")
