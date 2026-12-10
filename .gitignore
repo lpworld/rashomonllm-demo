@@ -8,6 +8,3 @@ results/
 # Python
 __pycache__/
 *.pyc
-
-# Notebook that is not tested yet
-RashomonLLM_demo.ipynb
