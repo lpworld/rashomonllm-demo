@@ -249,8 +249,7 @@ def main():
     with second:
         st.caption("A run on your own table needs a model and an API key, which you enter in the sidebar. The table is "
                    "sent to the provider of the model in the prompts, and this page does not store it. For a free run "
-                   "without a key, replay a saved run on the example table below, or open the "
-                   "[Colab notebook](https://colab.research.google.com/github/lpworld/rashomonllm-demo/blob/main/RashomonLLM_demo.ipynb), where an open-source model runs on a free GPU.")
+                   "without a key, replay a saved run on the example table below.")
         learn_tab(config, size, n_valid)
 
 

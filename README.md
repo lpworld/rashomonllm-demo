@@ -35,7 +35,6 @@ a CSV file that you upload.
 |---|---|
 | Examples tab | Two saved runs, on Bank Churn and on synthetic data with known rules |
 | Replay button in the second tab | A full run on the example table, played back from saved answers of Qwen3-8B |
-| [Colab notebook](https://colab.research.google.com/github/lpworld/rashomonllm-demo/blob/main/RashomonLLM_demo.ipynb) | A run on your own table, where the open-source Qwen3-8B runs on a free GPU inside the notebook |
 
 ## Run It on Your Machine
 
@@ -75,7 +74,6 @@ in `results/` only when you press the save button.
 | `rashomonllm.py`, `data.py` | The method and the example data |
 | `examples/` | Saved examples for the first tab |
 | `replay/answers.json` | The saved model answers of one run on the example table, for the replay button |
-| `RashomonLLM_demo.ipynb` | The Colab notebook |
 
 ## Hosting
 
