@@ -162,15 +162,27 @@ def learn_tab(config, size, n_valid):
     positive = right.selectbox("Value that counts as 1", values, index=len(values) - 1)
     features = st.multiselect("Features", [c for c in columns if c != target],
                               default=core.candidate_features(table, target))
-    if st.button("Learn Explanations", type="primary", disabled=not features):
-        if not config["api_key"] or not config["model"]:
-            st.error("Enter a model and an API key in the sidebar.")
-            return
-        llm = core.DemoLLM(**config)
-        problem = llm.check()
-        if problem:
-            st.error(f"The model could not be reached. {problem}")
-            return
+    first, second = st.columns(2)
+    start = first.button("Learn Explanations", type="primary", disabled=not features)
+    replay = False
+    if default_target is not None and core.replay_available():
+        replay = second.button("Replay a Saved Run (No Key Needed)")
+        second.caption("The replay runs the framework on the example table with saved answers of Qwen3-8B, at the "
+                       "default run size.")
+    if start or replay:
+        if replay:
+            llm, run_size = core.replay_llm(), core.REPLAY_SIZE
+            target, positive, n_valid = default_target, 1, core.REPLAY_VALID
+            features = core.candidate_features(table, target)
+        else:
+            if not config["api_key"] or not config["model"]:
+                st.error("Enter a model and an API key in the sidebar, or replay a saved run on the example table.")
+                return
+            llm, run_size = core.DemoLLM(**config), size
+            problem = llm.check()
+            if problem:
+                st.error(f"The model could not be reached. {problem}")
+                return
         try:
             learn_set, valid = core.prepare(table, target, positive, features, n_valid=n_valid)
         except ValueError as exc:
@@ -187,11 +199,13 @@ def learn_tab(config, size, n_valid):
             bar.progress(start + (end - start) * (done / max(total, 1)), text=f"{text} ({done} of {total})")
 
         try:
-            st.session_state["result"] = core.learn(llm, learn_set, valid, progress=progress, **size)
+            st.session_state["result"] = core.learn(llm, learn_set, valid, progress=progress, **run_size)
         except R.CapExceeded:
-            st.error("The spending cap was reached before the run finished. Raise the cap in the sidebar.")
+            st.error("The saved answers do not cover this run." if replay else
+                     "The spending cap was reached before the run finished. Raise the cap in the sidebar.")
             return
-        bar.progress(1.0, text=f"Finished in {st.session_state['result']['minutes']:.1f} minutes")
+        bar.progress(1.0, text="Replayed from the saved answers" if replay else
+                     f"Finished in {st.session_state['result']['minutes']:.1f} minutes")
     result = st.session_state.get("result")
     if result:
         show_result(result, "new")
@@ -221,8 +235,10 @@ def main():
     with first:
         examples_tab()
     with second:
-        st.caption("A run needs a model and an API key, which you enter in the sidebar. The table is sent to the "
-                   "provider of the model in the prompts, and this page does not store it.")
+        st.caption("A run on your own table needs a model and an API key, which you enter in the sidebar. The table is "
+                   "sent to the provider of the model in the prompts, and this page does not store it. For a free run "
+                   "without a key, replay a saved run on the example table below, or open the "
+                   "[Colab notebook](https://colab.research.google.com/github/lpworld/rashomonllm-demo/blob/main/RashomonLLM_demo.ipynb), where an open-source model runs on a free GPU.")
         learn_tab(config, size, n_valid)
 
 

@@ -12,6 +12,7 @@ import sys
 import tempfile
 import threading
 import time
+import weakref
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -28,6 +29,9 @@ import rashomonllm as R  # noqa: E402
 TASK = "demo"
 EXAMPLES = HERE / "examples"
 RESULTS = HERE / "results"
+REPLAY = HERE / "replay" / "answers.json"      # saved model answers of one run on the example table
+REPLAY_SIZE = dict(n_runs=3, rounds=2, rows=60)
+REPLAY_VALID = 200
 
 
 # ---------------------------------------------------------------------------
@@ -100,16 +104,25 @@ def _answers_as_logprobs(text):
     return [{"t": f":{d}", "top": {f":{d}": 0.0}} for _, d in re.findall(r"(\d+)\s*:\s*([01])\b", text)]
 
 
+class _Provider(str):
+    """A provider label that has its own entry in the table of spending caps, so that every model object keeps its
+    own cap when several visitors use the page at once. It still compares equal to the plain label."""
+    __hash__ = object.__hash__
+
+
 class DemoLLM(R.LLM):
     """Chat model behind an API key. `base_url=None` is OpenAI, and any other value is an OpenAI-compatible
-    endpoint, such as a hosted open-source model. The spending is capped at `cap_usd`."""
+    endpoint, such as a hosted open-source model. The spending of this object is capped at `cap_usd`."""
 
-    def __init__(self, model, api_key, base_url=None, price=(0.0, 0.0), cap_usd=5.0, logprobs=True, no_think=False):
-        self.provider = "openai" if not base_url else "demo"
+    def __init__(self, model, api_key, base_url=None, price=(0.0, 0.0), cap_usd=5.0, logprobs=True, no_think=False,
+                 timeout=180):
+        self.timeout = timeout
+        self.provider = _Provider("openai" if not base_url else "demo")
         self.model, self.api_key, self.base_url = model, api_key, base_url or None
         self.logprobs, self.no_think = logprobs, no_think
         self._client = None
         R.CAP_USD[self.provider] = float(cap_usd)
+        weakref.finalize(self, R.CAP_USD.pop, self.provider, None)
         R.PRICES.setdefault(model, tuple(price))
         self._spent = 0.0                                  # the cap applies to the calls of this model object
 
@@ -117,7 +130,7 @@ class DemoLLM(R.LLM):
     def client(self):
         if self._client is None:
             from openai import OpenAI
-            self._client = OpenAI(api_key=self.api_key, base_url=self.base_url, max_retries=2, timeout=180)
+            self._client = OpenAI(api_key=self.api_key, base_url=self.base_url, max_retries=2, timeout=self.timeout)
         return self._client
 
     def check(self):
@@ -143,6 +156,31 @@ class DemoLLM(R.LLM):
 
     def spent(self):
         return float(self._spent)
+
+
+# ---------------------------------------------------------------------------
+# Replay of a saved run, which needs no key
+# ---------------------------------------------------------------------------
+_replay_lock, _replay_loaded = threading.Lock(), []
+
+
+def replay_available():
+    return REPLAY.is_file()
+
+
+def replay_llm():
+    """A model object that answers from the saved answers of one run of Qwen3-8B on the example table. Its spending
+    cap is zero, so that a prompt outside the saved run raises CapExceeded and no API call is ever made."""
+    with _replay_lock:
+        if not _replay_loaded:
+            with REPLAY.open(encoding="utf-8") as stream:
+                answers = json.load(stream)
+            con = R._db()
+            con.executemany("INSERT OR IGNORE INTO c VALUES (?,?)", list(answers.items()))
+            con.commit()
+            _replay_loaded.append(len(answers))
+    return DemoLLM(model=R.TINKER_MODEL, api_key="replay", base_url=R.TINKER_BASE_URL, cap_usd=0.0, logprobs=True,
+                   no_think=True)
 
 
 # ---------------------------------------------------------------------------
