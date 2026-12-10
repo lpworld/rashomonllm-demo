@@ -1,0 +1,10 @@
+# LLM cache, spending ledger, and results saved on this machine
+cache/
+results/
+
+# Keys
+.env
+
+# Python
+__pycache__/
+*.pyc

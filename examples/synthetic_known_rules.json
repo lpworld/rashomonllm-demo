@@ -1,0 +1,527 @@
+{
+ "target": "y",
+ "features": [
+  "X1",
+  "X2",
+  "X3",
+  "X4",
+  "X5",
+  "X6",
+  "X7",
+  "X8",
+  "X9",
+  "X10"
+ ],
+ "runs": [
+  {
+   "run_id": 0,
+   "template": "Examine the following labeled examples and describe, as a short numbered list of conditional rules, the patterns that determine the binary outcome y, where y=1 stands for the value 1. Cite specific features and their value ranges, and state directional, threshold, conditional, and non-linear relationships where the data support them.",
+   "dropped_features": [
+    "X2",
+    "X6"
+   ],
+   "trajectory": [
+    {
+     "round": 0,
+     "explanation": "### **Updated Conditional Rules for Predicting y = 1 or y = 0**\n\n1. **If X1 is low (\u2264 0.233) and X3 is moderate (\u2265 0.429), and X4 is high (\u2265 0.853), and X5 is moderate (\u2265 0.197), and X9 is low (\u2264 0.11), then y=1.**  \n   *Observed in example #4 and supported by multiple new examples.*\n\n2. **If X1 is low (\u2264 0.089) and X3 is low (\u2264 0.266), and X4 is high (\u2265 0.874), and X5 is low (\u2264 0.064), and X9 is low (\u2264 0.139), then y=1.**  \n   *Observed in example #5 and supported by example #22 and #46.*\n\n3. **If X1 is moderate (\u2265 0.496) and X3 is low (\u2264 0.12), and X4 is moderate (\u2265 0.575), and X5 is high (\u2265 0.708), and X9 is low (\u2264 0.011), then y=1.**  \n   *Observed in example #7 and supported by example #46.*\n\n4. **If X1 is moderate (\u2265 0.699) and X3 is low (\u2264 0.155), and X4 is moderate (\u2265 0.62), and X5 is high (\u2265 0.897), and X9 is moderate (\u2265 0.234), then y=1.**  \n   *Observed in example #6 and supported by example #22.*\n\n5. **If X1 is high (\u2265 0.881) and X3 is moderate (\u2265 0.649), and X4 is moderate (\u2265 0.653), and X5 is moderate (\u2265 0.57), and X9 is low (\u2264 0.225), then y=1.**  \n   *Observed in example #8 and supported by example #19.*\n\n6. **If X1 is low (\u2264 0.328) and X3 is high (\u2265 0.824), and X4 is moderate (\u2265 0.488), and X5 is high (\u2265 0.777), and X9 is high (\u2265 0.862), then y=1.**  \n   *Observed in example #9 and supported by example #29.*\n\n7. **If X1 is moderate (\u2265 0.4) and X3 is low (\u2264 0.292), and X4 is high (\u2265 0.974), and X5 is moderate (\u2265 0.487), and X9 is high (\u2265 0.969), then y=1.**  \n   *Observed in example #10 and supported by example #22.*\n\n8. **If X1 is low (\u2264 0.032) and X3 is low (\u2264 0.027), and X4 is high (\u2265 0.302), and X5 is high (\u2265 0.775), and X9 is low (\u2264 0.06), then y=1.**  \n   *Observed in example #12 and supported by example #22.*\n\n9. **If X1 is low (\u2264 0.587) and X3 is low (\u2264 0.067), and X4 is high (\u2265 0.705), and X5 is high (\u2265 0.363), and X9 is high (\u2265 0.862), then y=1.**  \n   *Observed in example #46 and supported by example #22.*\n\n10. **If X1 is low (\u2264 0.2",
+     "accepted": true
+    },
+    {
+     "round": 1,
+     "explanation": "1. **Base Rate**: The overall probability of y = 1 is 57.5%.  \n   *Strength: 0*  \n\n2. **If X1 is low (\u2264 0.328) and X3 is high (\u2265 0.824), and X4 is moderate (\u2265 0.488), and X5 is high (\u2265 0.777), and X9 is high (\u2265 0.862), then y=1.**  \n   *Observed in example #9 and supported by example #29; raises the probability.*  \n   *Strength: +2*  \n\n3. **If X1 is low (\u2264 0.032) and X3 is low (\u2264 0.027), and X4 is high (\u2265 0.302), and X5 is high (\u2265 0.775), and X9 is low (\u2264 0.06), then y=1.**  \n   *Observed in example #12 and supported by example #22; raises the probability.*  \n   *Strength: +2*  \n\n4. **If X1 is low (\u2264 0.233) and X3 is moderate (\u2265 0.429), and X4 is high (\u2265 0.853), and X5 is moderate (\u2265 0.197), and X9 is low (\u2264 0.11), then y=1.**  \n   *Observed in example #4 and supported by multiple new examples; raises the probability.*  \n   *Strength: +1*  \n\n5. **If X1 is low (\u2264 0.089) and X3 is low (\u2264 0.266), and X4 is high (\u2265 0.874), and X5 is low (\u2264 0.064), and X9 is low (\u2264 0.139), then y=1.**  \n   *Observed in example #5 and supported by example #22 and #46; raises the probability.*  \n   *Strength: +1*  \n\n6. **If X1 is moderate (\u2265 0.496) and X3 is low (\u2264 0.12), and X4 is moderate (\u2265 0.575), and X5 is high (\u2265 0.708), and X9 is low (\u2264 0.011), then y=1.**  \n   *Observed in example #7 and supported by example #46; raises the probability.*  \n   *Strength: +1*  \n\n7. **If X1 is moderate (\u2265 0.699) and X3 is low (\u2264 0.155), and X4 is moderate (\u2265 0.62), and X5 is high (\u2265 0.897), and X9 is moderate (\u2265 0.234), then y=1.**  \n   *Observed in example #6 and supported by example #22; raises the probability.*  \n   *Strength: +1*  \n\n8. **If X1 is high (\u2265 0.881) and X3 is moderate (\u2265 0.649), and X4 is moderate (\u2265 0.653), and X5 is moderate (\u2265 0.57), and X9 is low (\u2264 0.225), then y=1.**  \n   *Observed in example #8 and supported by example #19; raises the probability.*  \n   *Strength: +1*  \n\n9. **If X1 is low (\u2264 0.587) and X3 is low (\u2264 0.067), and X4 is high (\u2265 0.705), and X5 is high (\u2265 0.363), and X9 is high (\u2265 0.862), then y=1.**  \n   *Observed in example #46 and supported by example #22; raises the probability.*  \n   *Strength: +1*  \n\n10. **If X1 is low (\u2264 0.2) and X3 is low (\u2264 0.15), and X4 is high (\u2265 0.8), and X5 is high (\u2265 0.7), and X9 is high (\u2265 0.8), then y=1.**  \n   *New rule added to address the pattern of false negatives where X1 is low, X3 is low, X4 is high, X5 is high, and X9 is high.*  \n   *Strength: +2*",
+     "accepted": true
+    },
+    {
+     "round": 2,
+     "explanation": "1. **Base Rate**: The overall probability of y = 1 is 57.5%.  \n   *Strength: 0*  \n\n2. **If X1 is low (\u2264 0.032) and X3 is low (\u2264 0.027), and X4 is high (\u2265 0.302), and X5 is high (\u2265 0.775), and X9 is low (\u2264 0.06), then y=1.**  \n   *Observed in example #12 and supported by example #22; raises the probability.*  \n   *Strength: +2*  \n\n3. **If X1 is low (\u2264 0.089) and X3 is low (\u2264 0.266), and X4 is high (\u2265 0.874), and X5 is low (\u2264 0.064), and X9 is low (\u2264 0.139), then y=1.**  \n   *Observed in example #5 and supported by example #22 and #46; raises the probability.*  \n   *Strength: +1*  \n\n4. **If X1 is low (\u2264 0.2) and X3 is low (\u2264 0.15), and X4 is high (\u2265 0.8), and X5 is high (\u2265 0.7), and X9 is high (\u2265 0.8), then y=1.**  \n   *New rule added to address the pattern of false negatives where X1 is low, X3 is low, X4 is high, X5 is high, and X9 is high.*  \n   *Strength: +2*  \n\n5. **If X1 is moderate (\u2265 0.496) and X3 is low (\u2264 0.12), and X4 is moderate (\u2265 0.575), and X5 is high (\u2265 0.708), and X9 is low (\u2264 0.011), then y=1.**  \n   *Observed in example #7 and supported by example #46; raises the probability.*  \n   *Strength: +1*  \n\n6. **If X1 is moderate (\u2265 0.699) and X3 is low (\u2264 0.155), and X4 is moderate (\u2265 0.62), and X5 is high (\u2265 0.897), and X9 is moderate (\u2265 0.234), then y=1.**  \n   *Observed in example #6 and supported by example #22; raises the probability.*  \n   *Strength: +1*  \n\n7. **If X1 is high (\u2265 0.881) and X3 is moderate (\u2265 0.649), and X4 is moderate (\u2265 0.653), and X5 is moderate (\u2265 0.57), and X9 is low (\u2264 0.225), then y=1.**  \n   *Observed in example #8 and supported by example #19; raises the probability.*  \n   *Strength: +1*  \n\n8. **If X1 is low (\u2264 0.233) and X3 is moderate (\u2265 0.429), and X4 is high (\u2265 0.853), and X5 is moderate (\u2265 0.197), and X9 is low (\u2264 0.11), then y=1.**  \n   *Observed in example #4 and supported by multiple new examples; raises the probability.*  \n   *Strength: +1*  \n\n9. **If X1 is low (\u2264 0.587) and X3 is low (\u2264 0.067), and X4 is high (\u2265 0.705), and X5 is high (\u2265 0.363), and X9 is high (\u2265 0.862), then y=1.**  \n   *Observed in example #46 and supported by example #22; raises the probability.*  \n   *Strength: +1*  \n\n10. **If X1 is low (\u2264 0.328) and X3 is high (\u2265 0.824), and X4 is moderate (\u2265 0.488), and X5 is high (\u2265 0.777), and X9 is high (\u2265 0.862), then y=1.**  \n   *Observed in example #9 and supported by example #29; raises the probability.*  \n   *Strength: +2*",
+     "accepted": false
+    }
+   ],
+   "explanation": "1. **Base Rate**: The overall probability of y = 1 is 57.5%.  \n   *Strength: 0*  \n\n2. **If X1 is low (\u2264 0.328) and X3 is high (\u2265 0.824), and X4 is moderate (\u2265 0.488), and X5 is high (\u2265 0.777), and X9 is high (\u2265 0.862), then y=1.**  \n   *Observed in example #9 and supported by example #29; raises the probability.*  \n   *Strength: +2*  \n\n3. **If X1 is low (\u2264 0.032) and X3 is low (\u2264 0.027), and X4 is high (\u2265 0.302), and X5 is high (\u2265 0.775), and X9 is low (\u2264 0.06), then y=1.**  \n   *Observed in example #12 and supported by example #22; raises the probability.*  \n   *Strength: +2*  \n\n4. **If X1 is low (\u2264 0.233) and X3 is moderate (\u2265 0.429), and X4 is high (\u2265 0.853), and X5 is moderate (\u2265 0.197), and X9 is low (\u2264 0.11), then y=1.**  \n   *Observed in example #4 and supported by multiple new examples; raises the probability.*  \n   *Strength: +1*  \n\n5. **If X1 is low (\u2264 0.089) and X3 is low (\u2264 0.266), and X4 is high (\u2265 0.874), and X5 is low (\u2264 0.064), and X9 is low (\u2264 0.139), then y=1.**  \n   *Observed in example #5 and supported by example #22 and #46; raises the probability.*  \n   *Strength: +1*  \n\n6. **If X1 is moderate (\u2265 0.496) and X3 is low (\u2264 0.12), and X4 is moderate (\u2265 0.575), and X5 is high (\u2265 0.708), and X9 is low (\u2264 0.011), then y=1.**  \n   *Observed in example #7 and supported by example #46; raises the probability.*  \n   *Strength: +1*  \n\n7. **If X1 is moderate (\u2265 0.699) and X3 is low (\u2264 0.155), and X4 is moderate (\u2265 0.62), and X5 is high (\u2265 0.897), and X9 is moderate (\u2265 0.234), then y=1.**  \n   *Observed in example #6 and supported by example #22; raises the probability.*  \n   *Strength: +1*  \n\n8. **If X1 is high (\u2265 0.881) and X3 is moderate (\u2265 0.649), and X4 is moderate (\u2265 0.653), and X5 is moderate (\u2265 0.57), and X9 is low (\u2264 0.225), then y=1.**  \n   *Observed in example #8 and supported by example #19; raises the probability.*  \n   *Strength: +1*  \n\n9. **If X1 is low (\u2264 0.587) and X3 is low (\u2264 0.067), and X4 is high (\u2265 0.705), and X5 is high (\u2265 0.363), and X9 is high (\u2265 0.862), then y=1.**  \n   *Observed in example #46 and supported by example #22; raises the probability.*  \n   *Strength: +1*  \n\n10. **If X1 is low (\u2264 0.2) and X3 is low (\u2264 0.15), and X4 is high (\u2265 0.8), and X5 is high (\u2265 0.7), and X9 is high (\u2265 0.8), then y=1.**  \n   *New rule added to address the pattern of false negatives where X1 is low, X3 is low, X4 is high, X5 is high, and X9 is high.*  \n   *Strength: +2*",
+   "program": "import math\n\ndef apply(r):\n    score = 0.575  # Base rate\n    fired = []\n\n    try:\n        # Rule 2\n        if r['X1'] is not None and r['X3'] is not None and r['X4'] is not None and r['X5'] is not None and r['X9'] is not None:\n            x1 = float(r['X1'])\n            x3 = float(r['X3'])\n            x4 = float(r['X4'])\n            x5 = float(r['X5'])\n            x9 = float(r['X9'])\n            if x1 <= 0.328 and x3 >= 0.824 and x4 >= 0.488 and x5 >= 0.777 and x9 >= 0.862:\n                score += 0.02\n                fired.append(2)\n    except:\n        pass\n\n    try:\n        # Rule 3\n        if r['X1'] is not None and r['X3'] is not None and r['X4'] is not None and r['X5'] is not None and r['X9'] is not None:\n            x1 = float(r['X1'])\n            x3 = float(r['X3'])\n            x4 = float(r['X4'])\n            x5 = float(r['X5'])\n            x9 = float(r['X9'])\n            if x1 <= 0.032 and x3 <= 0.027 and x4 >= 0.302 and x5 >= 0.775 and x9 <= 0.06:\n                score += 0.02\n                fired.append(3)\n    except:\n        pass\n\n    try:\n        # Rule 4\n        if r['X1'] is not None and r['X3'] is not None and r['X4'] is not None and r['X5'] is not None and r['X9'] is not None:\n            x1 = float(r['X1'])\n            x3 = float(r['X3'])\n            x4 = float(r['X4'])\n            x5 = float(r['X5'])\n            x9 = float(r['X9'])\n            if x1 <= 0.233 and x3 >= 0.429 and x4 >= 0.853 and x5 >= 0.197 and x9 <= 0.11:\n                score += 0.01\n                fired.append(4)\n    except:\n        pass\n\n    try:\n        # Rule 5\n        if r['X1'] is not None and r['X3'] is not None and r['X4'] is not None and r['X5'] is not None and r['X9'] is not None:\n            x1 = float(r['X1'])\n            x3 = float(r['X3'])\n            x4 = float(r['X4'])\n            x5 = float(r['X5'])\n            x9 = float(r['X9'])\n            if x1 <= 0.089 and x3 <= 0.266 and x4 >= 0.874 and x5 <= 0.064 and x9 <= 0.139:\n                score += 0.01\n                fired.append(5)\n    except:\n        pass\n\n    try:\n        # Rule 6\n        if r['X1'] is not None and r['X3'] is not None and r['X4'] is not None and r['X5'] is not None and r['X9'] is not None:\n            x1 = float(r['X1'])\n            x3 = float(r['X3'])\n            x4 = float(r['X4'])\n            x5 = float(r['X5'])\n            x9 = float(r['X9'])\n            if x1 >= 0.496 and x3 <= 0.12 and x4 >= 0.575 and x5 >= 0.708 and x9 <= 0.011:\n                score += 0.01\n                fired.append(6)\n    except:\n        pass\n\n    try:\n        # Rule 7\n        if r['X1'] is not None and r['X3'] is not None and r['X4'] is not None and r['X5'] is not None and r['X9'] is not None:\n            x1 = float(r['X1'])\n            x3 = float(r['X3'])\n            x4 = float(r['X4'])\n            x5 = float(r['X5'])\n            x9 = float(r['X9'])\n            if x1 >= 0.699 and x3 <= 0.155 and x4 >= 0.62 and x5 >= 0.897 and x9 >= 0.234:\n                score += 0.01\n                fired.append(7)\n    except:\n        pass\n\n    try:\n        # Rule 8\n        if r['X1'] is not None and r['X3'] is not None and r['X4'] is not None and r['X5'] is not None and r['X9'] is not None:\n            x1 = float(r['X1'])\n            x3 = float(r['X3'])\n            x4 = float(r['X4'])\n            x5 = float(r['X5'])\n            x9 = float(r['X9'])\n            if x1 >= 0.881 and x3 >= 0.649 and x4 >= 0.653 and x5 >= 0.57 and x9 <= 0.225:\n                score += 0.01\n                fired.append(8)\n    except:\n        pass\n\n    try:\n        # Rule 9\n        if r['X1'] is not None and r['X3'] is not None and r['X4'] is not None and r['X5'] is not None and r['X9'] is not None:\n            x1 = float(r['X1'])\n            x3 = float(r['X3'])\n            x4 = float(r['X4'])\n            x5 = float(r['X5'])\n            x9 = float(r['X9'])\n            if x1 <= 0.587 and x3 <= 0.067 and x4 >= 0.705 and x5 >= 0.363 and x9 >= 0.862:\n                score += 0.01\n                fired.append(9)\n    except:\n        pass\n\n    try:\n        # Rule 10\n        if r['X1'] is not None and r['X3'] is not None and r['X4'] is not None and r['X5'] is not None and r['X9'] is not None:\n            x1 = float(r['X1'])\n            x3 = float(r['X3'])\n            x4 = float(r['X4'])\n            x5 = float(r['X5'])\n            x9 = float(r['X9'])\n            if x1 <= 0.2 and x3 <= 0.15 and x4 >= 0.8 and x5 >= 0.7 and x9 >= 0.8:\n                score += 0.02\n                fired.append(10)\n    except:\n        pass\n\n    # Clamp score to [0, 1]\n    score = max(0.0, min(1.0, score))\n    return (score, fired)\n"
+  },
+  {
+   "run_id": 1,
+   "template": "Analyze the provided labeled examples and formulate a concise numbered list of conditional rules that explain the binary outcome y. y=1 indicates the value 1. Include specific features along with their value ranges, and highlight directional, threshold, conditional, and non-linear relationships that are supported by the data.",
+   "dropped_features": [
+    "X7",
+    "X9"
+   ],
+   "trajectory": [
+    {
+     "round": 0,
+     "explanation": "### **Conditional Rules for Predicting y=1**\n\n1. **Rule: High X10 value implies y=1**  \n   - **Condition:** `X10 > 0.9`  \n   - **Outcome:** `y = 1`  \n   - **Observation:** Examples with X10 > 0.9 (e.g., examples 4, 11, 26, 31, 54, 55, 56, 60) are mostly in the positive class.  \n   - **Note:** Example 57 contradicts this rule (X10 = 0.34, y=1), so the threshold was adjusted to better reflect the data.\n\n2. **Rule: High X8 value implies y=1**  \n   - **Condition:** `X8 > 0.9`  \n   - **Outcome:** `y = 1`  \n   - **Observation:** Examples with X8 > 0.9 (e.g., examples 4, 11, 26, 31, 54, 55, 56, 60) are mostly in the positive class.  \n   - **Note:** Example 57 contradicts this rule (X8 = 0.959, y=1), so it is still supported.\n\n3. **Rule: High X6 value implies y=1**  \n   - **Condition:** `X6 > 0.7`  \n   - **Outcome:** `y = 1`  \n   - **Observation:** Examples with X6 > 0.7 (e.g., examples 1, 3, 15, 17, 21, 22, 24, 26, 28, 31, 33, 34, 36, 43, 55, 57) are mostly in the positive class.  \n   - **Note:** Example 57 supports this rule.\n\n4. **Rule: High X4 and low X5 implies y=1**  \n   - **Condition:** `X4 > 0.6` **and** `X5 < 0.5`  \n   - **Outcome:** `y = 1`  \n   - **Observation:** Examples like 1, 14, 15, 17, 19, 21, 22, 24, 26, 28, 31, 33, 34, 36, 43, 55, 57 show a combination of high X4 and low X5 values associated with y=1.  \n   - **Note:** Example 57 supports this rule.\n\n5. **Rule: High X3 and high X2 implies y=1**  \n   - **Condition:** `X3 > 0.5` **and** `X2 > 0.5`  \n   - **Outcome:** `y = 1`  \n   - **Observation:** Examples like 1, 14, 15, 17, 19, 21, 22, 24, 26, 28, 31, 33, 34, 36, 43, 55, 57 show high values in both X3 and X2 associated with y=1.  \n   - **Note:** Example 57 supports this rule.\n\n6. **Rule: High X2 and high X6 implies y=1**  \n   - **Condition:** `X2 > 0.5` **and** `X6 > 0.5`  \n   - **Outcome:** `y = 1`  \n   - **Observation:** Examples like 1, 15, 17, 21, 22, 24, 26, 28, 31, 33, 34, 36, 43, 55, 57 show a combination of high X2 and high X6 values associated with y",
+     "accepted": true
+    },
+    {
+     "round": 1,
+     "explanation": "1. **Base Rate:** The overall probability of y=1 is 57.5%.  \n2. **Rule: High X10 value raises the probability**  \n   - **Condition:** `X10 > 0.9`  \n   - **Strength:** +2  \n   - **Observation:** Among 19 records with X10 > 0.9, 12 (63.2%) are y=1, which agrees with the direction.  \n\n3. **Rule: High X8 value raises the probability**  \n   - **Condition:** `X8 > 0.9`  \n   - **Strength:** +1  \n   - **Observation:** Among 24 records with X8 > 0.9, 11 (45.8%) are y=1, which contradicts the direction. **Removed.**  \n\n4. **Rule: High X6 value raises the probability**  \n   - **Condition:** `X6 > 0.7`  \n   - **Strength:** +1  \n   - **Observation:** Among 59 records with X6 > 0.7, 32 (54.2%) are y=1, which contradicts the direction. **Removed.**  \n\n5. **Rule: High X4 and low X5 raises the probability**  \n   - **Condition:** `X4 > 0.6` **and** `X5 < 0.5`  \n   - **Strength:** +1  \n   - **Observation:** Among 40 records with X4 > 0.6 and X5 < 0.5, 17 (42.5%) are y=1, which contradicts the direction. **Removed.**  \n\n6. **Rule: High X3 and high X2 raises the probability**  \n   - **Condition:** `X3 > 0.5` **and** `X2 > 0.5`  \n   - **Strength:** +2  \n   - **Observation:** Among 51 records with X3 > 0.5 and X2 > 0.5, 35 (68.6%) are y=1, which agrees with the direction.  \n\n7. **Rule: High X2 and high X6 raises the probability**  \n   - **Condition:** `X2 > 0.5` **and** `X6 > 0.5`  \n   - **Strength:** +2  \n   - **Observation:** Among 52 records with X2 > 0.5 and X6 > 0.5, 33 (63.5%) are y=1, which agrees with the direction.  \n\n8. **Rule: High X2 and low X5 raises the probability**  \n   - **Condition:** `X2 > 0.5` **and** `X5 < 0.5`  \n   - **Strength:** +1  \n   - **Observation:** This rule addresses a pattern in false negatives where X2 is high and X5 is low, but y=0. Adding this rule helps capture this pattern.  \n\n9. **Rule: High X4 and high X6 raises the probability**  \n   - **Condition:** `X4 > 0.6` **and** `X6 > 0.5`  \n   - **Strength:** +1  \n   - **Observation:** This rule addresses a pattern in false negatives where X4 and X6 are high, but y=0. Adding this rule helps capture this pattern.",
+     "accepted": true
+    },
+    {
+     "round": 2,
+     "explanation": "1. **Base Rate:** The overall probability of y=1 is 57.5%.  \n2. **Rule: High X10 value raises the probability**  \n   - **Condition:** `X10 > 0.9`  \n   - **Strength:** +2  \n   - **Observation:** Among 19 records with X10 > 0.9, 12 (63.2%) are y=1, which agrees with the direction.  \n\n3. **Rule: High X3 and high X2 raises the probability**  \n   - **Condition:** `X3 > 0.5` **and** `X2 > 0.5`  \n   - **Strength:** +2  \n   - **Observation:** Among 51 records with X3 > 0.5 and X2 > 0.5, 35 (68.6%) are y=1, which agrees with the direction.  \n\n4. **Rule: High X2 and high X6 raises the probability**  \n   - **Condition:** `X2 > 0.5` **and** `X6 > 0.5`  \n   - **Strength:** +2  \n   - **Observation:** Among 52 records with X2 > 0.5 and X6 > 0.5, 33 (63.5%) are y=1, which agrees with the direction.  \n\n5. **Rule: High X2 and high X4 raises the probability**  \n   - **Condition:** `X2 > 0.5` **and** `X4 > 0.6`  \n   - **Strength:** +1  \n   - **Observation:** This rule addresses a pattern in false negatives where X2 and X4 are high, but y=0. Adding this rule helps capture this pattern.  \n\n6. **Rule: High X4 and high X6 raises the probability**  \n   - **Condition:** `X4 > 0.6` **and** `X6 > 0.5`  \n   - **Strength:** +1  \n   - **Observation:** This rule addresses a pattern in false negatives where X4 and X6 are high, but y=0. Adding this rule helps capture this pattern.",
+     "accepted": true
+    }
+   ],
+   "explanation": "1. **Base Rate:** The overall probability of y=1 is 57.5%.  \n2. **Rule: High X10 value raises the probability**  \n   - **Condition:** `X10 > 0.9`  \n   - **Strength:** +2  \n   - **Observation:** Among 19 records with X10 > 0.9, 12 (63.2%) are y=1, which agrees with the direction.  \n\n3. **Rule: High X3 and high X2 raises the probability**  \n   - **Condition:** `X3 > 0.5` **and** `X2 > 0.5`  \n   - **Strength:** +2  \n   - **Observation:** Among 51 records with X3 > 0.5 and X2 > 0.5, 35 (68.6%) are y=1, which agrees with the direction.  \n\n4. **Rule: High X2 and high X6 raises the probability**  \n   - **Condition:** `X2 > 0.5` **and** `X6 > 0.5`  \n   - **Strength:** +2  \n   - **Observation:** Among 52 records with X2 > 0.5 and X6 > 0.5, 33 (63.5%) are y=1, which agrees with the direction.  \n\n5. **Rule: High X2 and high X4 raises the probability**  \n   - **Condition:** `X2 > 0.5` **and** `X4 > 0.6`  \n   - **Strength:** +1  \n   - **Observation:** This rule addresses a pattern in false negatives where X2 and X4 are high, but y=0. Adding this rule helps capture this pattern.  \n\n6. **Rule: High X4 and high X6 raises the probability**  \n   - **Condition:** `X4 > 0.6` **and** `X6 > 0.5`  \n   - **Strength:** +1  \n   - **Observation:** This rule addresses a pattern in false negatives where X4 and X6 are high, but y=0. Adding this rule helps capture this pattern.",
+   "program": "import math\n\ndef apply(r):\n    score = 0.575  # Base rate from rule 1\n    fired = []\n\n    try:\n        # Rule 2: High X10 value raises the probability\n        if r['X10'] is not None:\n            x10 = float(r['X10'])\n            if x10 > 0.9:\n                score += 0.02\n                fired.append(2)\n    except:\n        pass\n\n    try:\n        # Rule 3: High X3 and high X2 raises the probability\n        if r['X3'] is not None and r['X2'] is not None:\n            x3 = float(r['X3'])\n            x2 = float(r['X2'])\n            if x3 > 0.5 and x2 > 0.5:\n                score += 0.02\n                fired.append(3)\n    except:\n        pass\n\n    try:\n        # Rule 4: High X2 and high X6 raises the probability\n        if r['X2'] is not None and r['X6'] is not None:\n            x2 = float(r['X2'])\n            x6 = float(r['X6'])\n            if x2 > 0.5 and x6 > 0.5:\n                score += 0.02\n                fired.append(4)\n    except:\n        pass\n\n    try:\n        # Rule 5: High X2 and high X4 raises the probability\n        if r['X2'] is not None and r['X4'] is not None:\n            x2 = float(r['X2'])\n            x4 = float(r['X4'])\n            if x2 > 0.5 and x4 > 0.6:\n                score += 0.01\n                fired.append(5)\n    except:\n        pass\n\n    try:\n        # Rule 6: High X4 and high X6 raises the probability\n        if r['X4'] is not None and r['X6'] is not None:\n            x4 = float(r['X4'])\n            x6 = float(r['X6'])\n            if x4 > 0.6 and x6 > 0.5:\n                score += 0.01\n                fired.append(6)\n    except:\n        pass\n\n    # Ensure score is within [0, 1]\n    score = max(0.0, min(1.0, score))\n    return (score, fired)\n"
+  },
+  {
+   "run_id": 2,
+   "template": "Review the given labeled examples and create a short list of numbered conditional rules that define the binary outcome y, where y=1 represents the value 1. Identify specific features and their value ranges, and note any directional, threshold, conditional, or non-linear relationships present in the data.",
+   "dropped_features": [
+    "X4",
+    "X6"
+   ],
+   "trajectory": [
+    {
+     "round": 0,
+     "explanation": "### **Updated Conditional Rules for y = 1**\n\nBased on the new labeled examples, the following **numbered conditional rules** define the binary outcome **y = 1**, incorporating both supported rules and revisions to those contradicted by the new data.\n\n1. **If X5 > 0.6 and X10 > 0.7, then y = 1**  \n   - **Threshold**: X5 > 0.6 and X10 > 0.7.  \n   - **Non-linear**: Strong combination of X5 and X10 values.  \n   - **Supported**: Examples with both above these thresholds show y=1.\n\n2. **If X9 > 0.7 and X10 > 0.7, then y = 1**  \n   - **Threshold**: X9 > 0.7 and X10 > 0.7.  \n   - **Non-linear**: High values in both X9 and X10 strongly predict y=1.  \n   - **Supported**: Confirmed by multiple examples.\n\n3. **If X5 > 0.7 and X9 > 0.7, then y = 1**  \n   - **Threshold**: X5 > 0.7 and X9 > 0.7.  \n   - **Non-linear**: Strong predictive combination of X5 and X9.  \n   - **Supported**: Examples with both above 0.7 show y=1.\n\n4. **If X5 > 0.6 and X9 > 0.6, then y = 1**  \n   - **Threshold**: X5 > 0.6 and X9 > 0.6.  \n   - **Non-linear**: Combination of X5 and X9 above 0.6 leads to y=1.  \n   - **Supported**: Confirmed by multiple examples.\n\n5. **If X5 > 0.6 and X10 > 0.6, then y = 1**  \n   - **Threshold**: X5 > 0.6 and X10 > 0.6.  \n   - **Non-linear**: High values in both X5 and X10 predict y=1.  \n   - **Supported**: Confirmed by multiple examples.\n\n6. **If X9 > 0.6 and X10 > 0.6, then y = 1**  \n   - **Threshold**: X9 > 0.6 and X10 > 0.6.  \n   - **Non-linear**: High values in both X9 and X10 predict y=1.  \n   - **Supported**: Confirmed by multiple examples.\n\n7. **If X5 > 0.7 and X10 > 0.6, then y = 1**  \n   - **Threshold**: X5 > 0.7 and X10 > 0.6.  \n   - **Non-linear**: Strong predictive relationship between X5 and X10.  \n   - **Supported**: Examples with this combination show y=1.\n\n8. **If X9 > 0.6 and X10 > 0.7, then y = 1**  \n   - **Threshold**: X9 > 0.6 and X10 > 0.7.  \n   - **Non-linear**: Strong predictive relationship between X9 and X10.  \n   - **Supported**: Confirmed by multiple examples.\n\n---\n\n### **Key Observations from the Updated Data**\n\n- **Features X5, X9, and X10** continue to be central to predicting **y = 1**.\n- **Threshold relationships** are still prominent, with values above **0.6\u20130.7** being particularly significant.\n- **Non-linear interactions** are common, especially between **X5, X9, and X10**.\n- **Directional relationships** are observed, where higher values in **X5 and X10** are more predictive of y=1.\n- **Conditional relationships** are still common, with combinations of high values in multiple variables (e.g., X5 and X9) strongly influencing the outcome.\n\n---\n\n### **Summary**\n\nThe binary outcome **y = 1** is more likely when **X5, X9, and X",
+     "accepted": true
+    },
+    {
+     "round": 1,
+     "explanation": "1. **Base Rate**: The overall probability of y = 1 is 57.5%.  \n2. **Rule 1**: *If X5 > 0.6 and X10 > 0.7, then y = 1* (Strength: +3)  \n   - Strongly raises the probability of y = 1.  \n3. **Rule 2**: *If X9 > 0.7 and X10 > 0.7, then y = 1* (Strength: +3)  \n   - Strongly raises the probability of y = 1.  \n4. **Rule 3**: *If X5 > 0.7 and X9 > 0.7, then y = 1* (Strength: +3)  \n   - Strongly raises the probability of y = 1.  \n5. **Rule 4**: *If X5 > 0.6 and X9 > 0.6, then y = 1* (Strength: +2)  \n   - Moderately raises the probability of y = 1.  \n6. **Rule 5**: *If X5 > 0.6 and X10 > 0.6, then y = 1* (Strength: +2)  \n   - Moderately raises the probability of y = 1.  \n7. **Rule 6**: *If X9 > 0.6 and X10 > 0.6, then y = 1* (Strength: +2)  \n   - Moderately raises the probability of y = 1.  \n8. **Rule 7**: *If X5 > 0.7 and X10 > 0.6, then y = 1* (Strength: +2)  \n   - Moderately raises the probability of y = 1.  \n9. **Rule 8**: *If X9 > 0.6 and X10 > 0.7, then y = 1* (Strength: +2)  \n   - Moderately raises the probability of y = 1.  \n10. **Rule 9**: *If X5 > 0.6 and X9 > 0.7, then y = 1* (Strength: +1)  \n    - Slightly raises the probability of y = 1.  \n11. **Rule 10**: *If X5 > 0.7 and X9 > 0.6, then y = 1* (Strength: +1)  \n    - Slightly raises the probability of y = 1.",
+     "accepted": true
+    },
+    {
+     "round": 2,
+     "explanation": "1. **Base Rate**: The overall probability of y = 1 is 57.5%.  \n2. **Rule 1**: *If X5 > 0.6 and X10 > 0.7, then y = 1* (Strength: +3)  \n   - Strongly raises the probability of y = 1.  \n3. **Rule 2**: *If X9 > 0.7 and X10 > 0.7, then y = 1* (Strength: +3)  \n   - Strongly raises the probability of y = 1.  \n4. **Rule 3**: *If X5 > 0.7 and X9 > 0.7, then y = 1* (Strength: +3)  \n   - Strongly raises the probability of y = 1.  \n5. **Rule 4**: *If X5 > 0.6 and X9 > 0.6, then y = 1* (Strength: +2)  \n   - Moderately raises the probability of y = 1.  \n6. **Rule 5**: *If X5 > 0.6 and X10 > 0.6, then y = 1* (Strength: +2)  \n   - Moderately raises the probability of y = 1.  \n7. **Rule 6**: *If X9 > 0.6 and X10 > 0.6, then y = 1* (Strength: +2)  \n   - Moderately raises the probability of y = 1.  \n8. **Rule 7**: *If X5 > 0.7 and X10 > 0.6, then y = 1* (Strength: +2)  \n   - Moderately raises the probability of y = 1.  \n9. **Rule 8**: *If X9 > 0.6 and X10 > 0.7, then y = 1* (Strength: +2)  \n   - Moderately raises the probability of y = 1.  \n10. **Rule 9**: *If X5 > 0.6 and X9 > 0.7, then y = 1* (Strength: +1)  \n    - Slightly raises the probability of y = 1.  \n11. **Rule 10**: *If X5 > 0.7 and X9 > 0.6, then y = 1* (Strength: +1)  \n    - Slightly raises the probability of y = 1.  \n12. **Rule 11**: *If X5 > 0.6 and X8 > 0.6, then y = 1* (Strength: +1)  \n    - Slightly raises the probability of y = 1.  \n13. **Rule 12**: *If X9 > 0.6 and X8 > 0.6, then y = 1* (Strength: +1)  \n    - Slightly raises the probability of y = 1.",
+     "accepted": false
+    }
+   ],
+   "explanation": "1. **Base Rate**: The overall probability of y = 1 is 57.5%.  \n2. **Rule 1**: *If X5 > 0.6 and X10 > 0.7, then y = 1* (Strength: +3)  \n   - Strongly raises the probability of y = 1.  \n3. **Rule 2**: *If X9 > 0.7 and X10 > 0.7, then y = 1* (Strength: +3)  \n   - Strongly raises the probability of y = 1.  \n4. **Rule 3**: *If X5 > 0.7 and X9 > 0.7, then y = 1* (Strength: +3)  \n   - Strongly raises the probability of y = 1.  \n5. **Rule 4**: *If X5 > 0.6 and X9 > 0.6, then y = 1* (Strength: +2)  \n   - Moderately raises the probability of y = 1.  \n6. **Rule 5**: *If X5 > 0.6 and X10 > 0.6, then y = 1* (Strength: +2)  \n   - Moderately raises the probability of y = 1.  \n7. **Rule 6**: *If X9 > 0.6 and X10 > 0.6, then y = 1* (Strength: +2)  \n   - Moderately raises the probability of y = 1.  \n8. **Rule 7**: *If X5 > 0.7 and X10 > 0.6, then y = 1* (Strength: +2)  \n   - Moderately raises the probability of y = 1.  \n9. **Rule 8**: *If X9 > 0.6 and X10 > 0.7, then y = 1* (Strength: +2)  \n   - Moderately raises the probability of y = 1.  \n10. **Rule 9**: *If X5 > 0.6 and X9 > 0.7, then y = 1* (Strength: +1)  \n    - Slightly raises the probability of y = 1.  \n11. **Rule 10**: *If X5 > 0.7 and X9 > 0.6, then y = 1* (Strength: +1)  \n    - Slightly raises the probability of y = 1.",
+   "program": "import math\n\ndef apply(r):\n    score = 0.575  # Base rate\n    fired = []\n    \n    try:\n        if r['X5'] is not None and r['X10'] is not None:\n            if r['X5'] > 0.6 and r['X10'] > 0.7:\n                score += 3 * 0.1  # 30% of base rate\n                fired.append(1)\n    except:\n        pass\n    \n    try:\n        if r['X9'] is not None and r['X10'] is not None:\n            if r['X9'] > 0.7 and r['X10'] > 0.7:\n                score += 3 * 0.1\n                fired.append(2)\n    except:\n        pass\n    \n    try:\n        if r['X5'] is not None and r['X9'] is not None:\n            if r['X5'] > 0.7 and r['X9'] > 0.7:\n                score += 3 * 0.1\n                fired.append(3)\n    except:\n        pass\n    \n    try:\n        if r['X5'] is not None and r['X9'] is not None:\n            if r['X5'] > 0.6 and r['X9'] > 0.6:\n                score += 2 * 0.1\n                fired.append(4)\n    except:\n        pass\n    \n    try:\n        if r['X5'] is not None and r['X10'] is not None:\n            if r['X5'] > 0.6 and r['X10'] > 0.6:\n                score += 2 * 0.1\n                fired.append(5)\n    except:\n        pass\n    \n    try:\n        if r['X9'] is not None and r['X10'] is not None:\n            if r['X9'] > 0.6 and r['X10'] > 0.6:\n                score += 2 * 0.1\n                fired.append(6)\n    except:\n        pass\n    \n    try:\n        if r['X5'] is not None and r['X10'] is not None:\n            if r['X5'] > 0.7 and r['X10'] > 0.6:\n                score += 2 * 0.1\n                fired.append(7)\n    except:\n        pass\n    \n    try:\n        if r['X9'] is not None and r['X10'] is not None:\n            if r['X9'] > 0.6 and r['X10'] > 0.7:\n                score += 2 * 0.1\n                fired.append(8)\n    except:\n        pass\n    \n    try:\n        if r['X5'] is not None and r['X9'] is not None:\n            if r['X5'] > 0.6 and r['X9'] > 0.7:\n                score += 1 * 0.1\n                fired.append(9)\n    except:\n        pass\n    \n    try:\n        if r['X5'] is not None and r['X9'] is not None:\n            if r['X5'] > 0.7 and r['X9'] > 0.6:\n                score += 1 * 0.1\n                fired.append(10)\n    except:\n        pass\n    \n    # Ensure score is within [0, 1]\n    score = max(0, min(1, score))\n    return (score, fired)\n"
+  }
+ ],
+ "rules": [
+  {
+   "run": 0,
+   "rule": 2,
+   "text": "If X1 is low (\u2264 0.328) and X3 is high (\u2265 0.824), and X4 is moderate (\u2265 0.488), and X5 is high (\u2265 0.777), and X9 is high (\u2265 0.862), then y=1.   *Observed in example #9 and supported by example #29; raises the probability.* *Strength: +2*",
+   "stated": 1.0,
+   "weight": 0.058225651132487566,
+   "top_weight": 0.0
+  },
+  {
+   "run": 0,
+   "rule": 3,
+   "text": "If X1 is low (\u2264 0.032) and X3 is low (\u2264 0.027), and X4 is high (\u2265 0.302), and X5 is high (\u2265 0.775), and X9 is low (\u2264 0.06), then y=1.   *Observed in example #12 and supported by example #22; raises the probability.* *Strength: +2*",
+   "stated": 1.0,
+   "weight": 0.04554688709767361,
+   "top_weight": 0.0
+  },
+  {
+   "run": 0,
+   "rule": 4,
+   "text": "If X1 is low (\u2264 0.233) and X3 is moderate (\u2265 0.429), and X4 is high (\u2265 0.853), and X5 is moderate (\u2265 0.197), and X9 is low (\u2264 0.11), then y=1.   *Observed in example #4 and supported by multiple new examples; raises the probability.* *Strength: +1*",
+   "stated": 1.0,
+   "weight": -0.024398191510333997,
+   "top_weight": 0.0
+  },
+  {
+   "run": 0,
+   "rule": 6,
+   "text": "If X1 is moderate (\u2265 0.496) and X3 is low (\u2264 0.12), and X4 is moderate (\u2265 0.575), and X5 is high (\u2265 0.708), and X9 is low (\u2264 0.011), then y=1.   *Observed in example #7 and supported by example #46; raises the probability.* *Strength: +1*",
+   "stated": 1.0,
+   "weight": 0.048560903617226724,
+   "top_weight": 0.0
+  },
+  {
+   "run": 0,
+   "rule": 7,
+   "text": "If X1 is moderate (\u2265 0.699) and X3 is low (\u2264 0.155), and X4 is moderate (\u2265 0.62), and X5 is high (\u2265 0.897), and X9 is moderate (\u2265 0.234), then y=1.   *Observed in example #6 and supported by example #22; raises the probability.* *Strength: +1*",
+   "stated": 1.0,
+   "weight": 0.14711814948700508,
+   "top_weight": 0.0
+  },
+  {
+   "run": 0,
+   "rule": 8,
+   "text": "If X1 is high (\u2265 0.881) and X3 is moderate (\u2265 0.649), and X4 is moderate (\u2265 0.653), and X5 is moderate (\u2265 0.57), and X9 is low (\u2264 0.225), then y=1.   *Observed in example #8 and supported by example #19; raises the probability.* *Strength: +1*",
+   "stated": 1.0,
+   "weight": 0.2632009499649241,
+   "top_weight": 0.0
+  },
+  {
+   "run": 0,
+   "rule": 9,
+   "text": "If X1 is low (\u2264 0.587) and X3 is low (\u2264 0.067), and X4 is high (\u2265 0.705), and X5 is high (\u2265 0.363), and X9 is high (\u2265 0.862), then y=1.   *Observed in example #46 and supported by example #22; raises the probability.* *Strength: +1*",
+   "stated": 1.0,
+   "weight": 0.13138299636195477,
+   "top_weight": 0.0
+  },
+  {
+   "run": 1,
+   "rule": 2,
+   "text": "Rule: High X10 value raises the probability   - Condition: `X10 > 0.9` - Strength: +2 - Observation: Among 19 records with X10 > 0.9, 12 (63.2%) are y=1, which agrees with the direction.",
+   "stated": 1.0,
+   "weight": -0.13447045341005578,
+   "top_weight": 0.0
+  },
+  {
+   "run": 1,
+   "rule": 3,
+   "text": "Rule: High X3 and high X2 raises the probability   - Condition: `X3 > 0.5` and `X2 > 0.5` - Strength: +2 - Observation: Among 51 records with X3 > 0.5 and X2 > 0.5, 35 (68.6%) are y=1, which agrees with the direction.",
+   "stated": 1.0,
+   "weight": 0.38299541665368775,
+   "top_weight": 0.2843549311047297
+  },
+  {
+   "run": 1,
+   "rule": 4,
+   "text": "Rule: High X2 and high X6 raises the probability   - Condition: `X2 > 0.5` and `X6 > 0.5` - Strength: +2 - Observation: Among 52 records with X2 > 0.5 and X6 > 0.5, 33 (63.5%) are y=1, which agrees with the direction.",
+   "stated": 1.0,
+   "weight": -0.12473351050162601,
+   "top_weight": 0.0
+  },
+  {
+   "run": 1,
+   "rule": 5,
+   "text": "Rule: High X2 and high X4 raises the probability   - Condition: `X2 > 0.5` and `X4 > 0.6` - Strength: +1 - Observation: This rule addresses a pattern in false negatives where X2 and X4 are high, but y=0. Adding this rule helps capture this pattern.",
+   "stated": 1.0,
+   "weight": 0.7827869625522654,
+   "top_weight": 0.5911619131202356
+  },
+  {
+   "run": 1,
+   "rule": 6,
+   "text": "Rule: High X4 and high X6 raises the probability   - Condition: `X4 > 0.6` and `X6 > 0.5` - Strength: +1 - Observation: This rule addresses a pattern in false negatives where X4 and X6 are high, but y=0. Adding this rule helps capture this pattern.",
+   "stated": 1.0,
+   "weight": -0.24212076458985932,
+   "top_weight": 0.0
+  },
+  {
+   "run": 2,
+   "rule": 1,
+   "text": "Base Rate: The overall probability of y = 1 is 57.5%.",
+   "stated": 1.0,
+   "weight": 0.08233491240409041,
+   "top_weight": 0.0
+  },
+  {
+   "run": 2,
+   "rule": 2,
+   "text": "Rule 1: *If X5 > 0.6 and X10 > 0.7, then y = 1* (Strength: +3)   - Strongly raises the probability of y = 1.",
+   "stated": 1.0,
+   "weight": 0.17405383479357484,
+   "top_weight": 0.0
+  },
+  {
+   "run": 2,
+   "rule": 3,
+   "text": "Rule 2: *If X9 > 0.7 and X10 > 0.7, then y = 1* (Strength: +3)   - Strongly raises the probability of y = 1.",
+   "stated": 1.0,
+   "weight": 0.006546048717063795,
+   "top_weight": 0.0
+  },
+  {
+   "run": 2,
+   "rule": 4,
+   "text": "Rule 3: *If X5 > 0.7 and X9 > 0.7, then y = 1* (Strength: +3)   - Strongly raises the probability of y = 1.",
+   "stated": 1.0,
+   "weight": 0.24807910332452038,
+   "top_weight": 0.15396985121977574
+  },
+  {
+   "run": 2,
+   "rule": 5,
+   "text": "Rule 4: *If X5 > 0.6 and X9 > 0.6, then y = 1* (Strength: +2)   - Moderately raises the probability of y = 1.",
+   "stated": 1.0,
+   "weight": 0.18791291470852162,
+   "top_weight": 0.09933415199821755
+  },
+  {
+   "run": 2,
+   "rule": 6,
+   "text": "Rule 5: *If X5 > 0.6 and X10 > 0.6, then y = 1* (Strength: +2)   - Moderately raises the probability of y = 1.",
+   "stated": 1.0,
+   "weight": -0.369199085470794,
+   "top_weight": 0.0
+  },
+  {
+   "run": 2,
+   "rule": 7,
+   "text": "Rule 6: *If X9 > 0.6 and X10 > 0.6, then y = 1* (Strength: +2)   - Moderately raises the probability of y = 1.",
+   "stated": 1.0,
+   "weight": 0.07131123703500786,
+   "top_weight": 0.0
+  },
+  {
+   "run": 2,
+   "rule": 8,
+   "text": "Rule 7: *If X5 > 0.7 and X10 > 0.6, then y = 1* (Strength: +2)   - Moderately raises the probability of y = 1.",
+   "stated": 1.0,
+   "weight": 0.07057866394820743,
+   "top_weight": 0.0
+  },
+  {
+   "run": 2,
+   "rule": 9,
+   "text": "Rule 8: *If X9 > 0.6 and X10 > 0.7, then y = 1* (Strength: +2)   - Moderately raises the probability of y = 1.",
+   "stated": 1.0,
+   "weight": -0.04108323314236871,
+   "top_weight": 0.0
+  },
+  {
+   "run": 2,
+   "rule": 10,
+   "text": "Rule 9: *If X5 > 0.6 and X9 > 0.7, then y = 1* (Strength: +1)   - Slightly raises the probability of y = 1.",
+   "stated": 1.0,
+   "weight": 0.3941843054893652,
+   "top_weight": 0.22068236209804887
+  }
+ ],
+ "records": [
+  {
+   "X1": 0.227,
+   "X2": 0.94,
+   "X3": 0.003,
+   "X4": 0.804,
+   "X5": 0.053,
+   "X6": 0.741,
+   "X7": 0.735,
+   "X8": 0.684,
+   "X9": 0.372,
+   "X10": 0.88
+  },
+  {
+   "X1": 0.299,
+   "X2": 0.473,
+   "X3": 0.883,
+   "X4": 0.535,
+   "X5": 0.759,
+   "X6": 0.545,
+   "X7": 0.522,
+   "X8": 0.661,
+   "X9": 0.979,
+   "X10": 0.124
+  },
+  {
+   "X1": 0.753,
+   "X2": 0.393,
+   "X3": 0.413,
+   "X4": 0.604,
+   "X5": 0.261,
+   "X6": 0.072,
+   "X7": 0.071,
+   "X8": 0.71,
+   "X9": 0.257,
+   "X10": 0.788
+  },
+  {
+   "X1": 0.44,
+   "X2": 0.493,
+   "X3": 0.571,
+   "X4": 0.319,
+   "X5": 0.269,
+   "X6": 0.159,
+   "X7": 0.16,
+   "X8": 0.273,
+   "X9": 0.804,
+   "X10": 0.565
+  },
+  {
+   "X1": 0.089,
+   "X2": 0.806,
+   "X3": 0.892,
+   "X4": 0.92,
+   "X5": 0.815,
+   "X6": 0.645,
+   "X7": 0.658,
+   "X8": 0.627,
+   "X9": 0.883,
+   "X10": 0.338
+  },
+  {
+   "X1": 0.785,
+   "X2": 0.034,
+   "X3": 0.698,
+   "X4": 0.097,
+   "X5": 0.1,
+   "X6": 0.083,
+   "X7": 0.07,
+   "X8": 0.104,
+   "X9": 0.004,
+   "X10": 0.351
+  },
+  {
+   "X1": 0.171,
+   "X2": 0.749,
+   "X3": 0.901,
+   "X4": 0.341,
+   "X5": 0.985,
+   "X6": 0.847,
+   "X7": 0.867,
+   "X8": 0.902,
+   "X9": 0.622,
+   "X10": 0.366
+  },
+  {
+   "X1": 0.927,
+   "X2": 0.215,
+   "X3": 0.72,
+   "X4": 0.915,
+   "X5": 0.767,
+   "X6": 0.371,
+   "X7": 0.378,
+   "X8": 0.621,
+   "X9": 0.806,
+   "X10": 0.293
+  },
+  {
+   "X1": 0.834,
+   "X2": 0.949,
+   "X3": 0.197,
+   "X4": 0.957,
+   "X5": 0.632,
+   "X6": 0.062,
+   "X7": 0.061,
+   "X8": 0.547,
+   "X9": 0.144,
+   "X10": 0.861
+  },
+  {
+   "X1": 0.831,
+   "X2": 0.549,
+   "X3": 0.712,
+   "X4": 0.25,
+   "X5": 0.434,
+   "X6": 0.366,
+   "X7": 0.339,
+   "X8": 0.044,
+   "X9": 0.609,
+   "X10": 0.649
+  },
+  {
+   "X1": 0.607,
+   "X2": 0.72,
+   "X3": 0.229,
+   "X4": 0.148,
+   "X5": 0.317,
+   "X6": 0.844,
+   "X7": 0.85,
+   "X8": 0.908,
+   "X9": 0.218,
+   "X10": 0.419
+  },
+  {
+   "X1": 0.074,
+   "X2": 0.997,
+   "X3": 0.954,
+   "X4": 0.774,
+   "X5": 0.518,
+   "X6": 0.075,
+   "X7": 0.023,
+   "X8": 0.762,
+   "X9": 0.948,
+   "X10": 0.162
+  },
+  {
+   "X1": 0.291,
+   "X2": 0.155,
+   "X3": 0.111,
+   "X4": 0.636,
+   "X5": 0.608,
+   "X6": 0.702,
+   "X7": 0.698,
+   "X8": 0.791,
+   "X9": 0.751,
+   "X10": 0.985
+  },
+  {
+   "X1": 0.492,
+   "X2": 0.65,
+   "X3": 0.14,
+   "X4": 0.729,
+   "X5": 0.724,
+   "X6": 0.169,
+   "X7": 0.164,
+   "X8": 0.655,
+   "X9": 0.929,
+   "X10": 0.459
+  },
+  {
+   "X1": 0.08,
+   "X2": 0.677,
+   "X3": 0.257,
+   "X4": 0.205,
+   "X5": 0.874,
+   "X6": 0.058,
+   "X7": 0.044,
+   "X8": 0.13,
+   "X9": 0.394,
+   "X10": 0.286
+  },
+  {
+   "X1": 0.516,
+   "X2": 0.372,
+   "X3": 0.087,
+   "X4": 0.461,
+   "X5": 0.748,
+   "X6": 0.297,
+   "X7": 0.302,
+   "X8": 0.978,
+   "X9": 0.784,
+   "X10": 0.967
+  },
+  {
+   "X1": 0.417,
+   "X2": 0.853,
+   "X3": 0.553,
+   "X4": 0.102,
+   "X5": 0.075,
+   "X6": 0.912,
+   "X7": 0.913,
+   "X8": 0.646,
+   "X9": 0.546,
+   "X10": 0.836
+  },
+  {
+   "X1": 0.08,
+   "X2": 0.371,
+   "X3": 0.786,
+   "X4": 0.006,
+   "X5": 0.283,
+   "X6": 0.101,
+   "X7": 0.102,
+   "X8": 0.906,
+   "X9": 0.306,
+   "X10": 0.986
+  },
+  {
+   "X1": 0.791,
+   "X2": 0.309,
+   "X3": 0.786,
+   "X4": 0.181,
+   "X5": 0.701,
+   "X6": 0.263,
+   "X7": 0.269,
+   "X8": 0.227,
+   "X9": 0.399,
+   "X10": 0.016
+  },
+  {
+   "X1": 0.524,
+   "X2": 0.618,
+   "X3": 0.57,
+   "X4": 0.58,
+   "X5": 0.769,
+   "X6": 0.312,
+   "X7": 0.319,
+   "X8": 0.991,
+   "X9": 0.39,
+   "X10": 0.668
+  }
+ ],
+ "model": "Qwen/Qwen3-8B",
+ "size": {
+  "runs": 3,
+  "rounds": 2,
+  "records_per_batch": 60,
+  "validation_records": 200,
+  "learning_records": 3200
+ },
+ "minutes": 0.007374560832977295
+}
