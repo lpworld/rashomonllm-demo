@@ -4,6 +4,8 @@ RashomonLLM learns many natural-language explanations of an outcome, revises eac
 errors, and combines their rules into one weighted summary. This demo runs the framework on any table with a binary
 outcome and shows the explanations that it learns.
 
+**Live demo:** https://rashomonllm.streamlit.app
+
 ## Paper
 
 Pan Li. [All Explanations are Wrong, But Many Are Useful: Exploring the Rashomon Explanation Set with Large Language Models](https://arxiv.org/abs/2607.09502). arXiv:2607.09502, 2026.
