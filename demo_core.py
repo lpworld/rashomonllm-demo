@@ -332,6 +332,16 @@ def short_rule(text):
     return re.sub(r"\s+", " ", text).strip()
 
 
+def rule_parts(text):
+    """A rule as (statement, condition) for display, where the condition is empty when the rule is one sentence."""
+    text = short_rule(text)
+    for pattern in (r"^(.{3,80}?)\.\s*Condition:\s*(.+)$", r"^(.{3,80}?)\s+-\s+(.+)$", r"^(.{3,60}?):\s+-?\s*(.+)$"):
+        m = re.match(pattern, text)
+        if m:
+            return m.group(1).strip(), m.group(2).strip()
+    return text, ""
+
+
 def rules_as_text(result):
     lines = [f"Outcome: {result['target']}", f"Model: {result['model']}", "", "Weighted summary (at most 30 rules)"]
     for k, r in enumerate(top_rules(result), 1):
